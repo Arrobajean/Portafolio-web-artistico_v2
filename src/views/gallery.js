@@ -1,75 +1,47 @@
-import { initGalleryFilter } from "../utils/galleryFilter";
-import GLightbox from "glightbox";
-import "glightbox/dist/css/glightbox.css";
-import imagesByCategory from "../utils/loadImages";
-import generateCategoryHTML from "../utils/generateCategoryHTML";
-import updateDescription from "../utils/updateDescription";
+import { categories } from "../data/works";
+import { workImage } from "../utils/images";
 
-// Función para crear el contenedor de botones de filtro
-function createFilterButtons() {
+function workHTML({ file, title, alt, size: [width, height] }) {
+  const wide = width >= height;
   return `
-    <div class="button-group filters-button-group">
-      <button class="button is-checked" data-filter="*">ALL</button>
-      <button class="button" data-filter=".masks">MASKS</button>
-      <button class="button" data-filter=".sculptures">SCULPTURES</button>
-      <button class="button" data-filter=".collages">COLLAGES</button>
-      <button class="button" data-filter=".performance">PERFORMANCE</button>
-    </div>
-  `;
+    <li style="--ratio: ${(width / height).toFixed(3)}">
+      <a class="work" href="${workImage(file)}" data-title="${title}">
+        <img
+          src="${workImage(file)}"
+          srcset="${workImage(`${file}-640`)} 640w, ${workImage(file)} ${width}w"
+          sizes="(max-width: 750px) ${wide ? 100 : 50}vw, ${wide ? 65 : 33}vw"
+          width="${width}" height="${height}" alt="${alt}" loading="lazy"
+        />
+      </a>
+    </li>`;
 }
 
-// Función principal para inicializar la galería
-export default async function Gallery() {
-  const galleryContent = document.createElement("div");
-  galleryContent.classList.add("gallery-content");
+const sectionHTML = ({ name, text, works }) => `
+  <section class="category">
+    <header>
+      <h2>${name}</h2>
+      <p>${text}</p>
+    </header>
+    <ul class="works">${works.map(workHTML).join("")}</ul>
+  </section>`;
 
-  galleryContent.innerHTML = `
-    ${createFilterButtons()}
-    <div class="description-container container-fluid hidden"></div>
-    <section id="grid-container" class="grid">
-      ${Object.entries(imagesByCategory)
-        .map(([category, images]) => generateCategoryHTML(category, images))
-        .join("")}
-    </section>
+export default function gallery(params) {
+  // Las direcciones antiguas llevaban un punto delante: ?filter=.masks
+  const filter = params.get("filter")?.replace(".", "");
+  const current = categories.find(({ id }) => id === filter);
+  const filterHTML = (href, name, active) =>
+    `<li><a href="${href}" ${active ? 'aria-current="page"' : ""}>${name}</a></li>`;
+
+  return `
+    <div class="gallery">
+      <h1 tabindex="-1">Obra${current ? `<span class="sr-only">: ${current.name}</span>` : ""}</h1>
+      <nav class="filters" aria-label="Categorías">
+        <ul>
+          ${filterHTML("#gallery", "Todo", !current)}
+          ${categories.map(({ id, name }) => filterHTML(`#gallery?filter=${id}`, name, id === current?.id)).join("")}
+        </ul>
+      </nav>
+      ${(current ? [current] : categories).map(sectionHTML).join("")}
+    </div>
   `;
-
-  document.getElementById("views").appendChild(galleryContent);
-
-  const descriptionContainer = galleryContent.querySelector(
-    ".description-container"
-  );
-
-  setTimeout(() => {
-    initGalleryFilter({ firstLoad: true });
-
-    const lightbox = GLightbox({
-      selector: ".glightbox",
-      touchNavigation: true,
-      loop: true,
-      zoomable: true,
-    });
-
-    // Configura el evento de clic en los botones de filtro para actualizar la descripción
-    const filterButtons = document.querySelectorAll(
-      ".filters-button-group button"
-    );
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filterValue = button.getAttribute("data-filter");
-        updateDescription(filterValue, descriptionContainer);
-      });
-    });
-
-    // Activa la descripción inicial en función del filtro de la URL si está presente
-    const urlParams = new URLSearchParams(window.location.hash.split("?")[1]);
-    const initialFilter = urlParams.get("filter") || "*";
-    updateDescription(initialFilter, descriptionContainer);
-
-    // Activa la transición después de la primera carga
-    setTimeout(() => {
-      initGalleryFilter({ firstLoad: false });
-    }, 500);
-  }, 0);
-
-  return galleryContent;
 }

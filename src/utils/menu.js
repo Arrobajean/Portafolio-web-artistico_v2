@@ -1,34 +1,17 @@
-export function toggleMenu() {
-  const menuIcon = document.querySelector(".ham");
-  const mobileMenu = document.getElementById("mobile-menu");
+const button = document.querySelector(".menu-button");
 
-  if (menuIcon && mobileMenu) {
-    menuIcon.classList.toggle("active");
-    mobileMenu.classList.toggle("active");
-
-    // Añadir o quitar la clase que desactiva el scroll en el body
-    document.body.classList.toggle(
-      "no-scroll",
-      mobileMenu.classList.contains("active")
-    );
-  } else {
-    console.warn("Menu icon or mobile menu not found in the DOM.");
-  }
+export function setMenu(open) {
+  button.setAttribute("aria-expanded", open);
+  button.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  document.documentElement.classList.toggle("no-scroll", open);
+  document.querySelectorAll("body > :not(header)").forEach((el) => (el.inert = open));
 }
 
-// Función para cerrar el menú al navegar
-export function closeMenuOnNavigation() {
-  const menuIcon = document.querySelector(".ham");
-  const mobileMenu = document.getElementById("mobile-menu");
-
-  if (menuIcon && mobileMenu && mobileMenu.classList.contains("active")) {
-    // Cierra el menú si está activo
-    menuIcon.classList.remove("active");
-    mobileMenu.classList.remove("active");
-    document.body.classList.remove("no-scroll");
-  }
+export function initMenu() {
+  button.addEventListener("click", () => setMenu(button.getAttribute("aria-expanded") === "false"));
+  document.addEventListener("keydown", (event) => event.key === "Escape" && setMenu(false));
+  // El enlace de la página actual no cambia el hash, así que el router no cierra el menú.
+  document.getElementById("menu").addEventListener("click", (event) => event.target.closest("a") && setMenu(false));
+  // Si la ventana pasa a escritorio con el menú abierto, la página no puede quedarse bloqueada.
+  window.matchMedia("(min-width: 751px)").addEventListener("change", () => setMenu(false));
 }
-
-// Hacer que las funciones sean globales si se necesita
-window.toggleMenu = toggleMenu;
-window.closeMenuOnNavigation = closeMenuOnNavigation;

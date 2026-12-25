@@ -1,9 +1,8 @@
-const webpack = require("webpack");
+const path = require("path");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const HTMLWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
-const CopyWebpackPlugin = require("copy-webpack-plugin"); // Agregado para GitHub Pages
-const path = require("path");
 
 module.exports = {
   entry: "./src/main.js",
@@ -11,67 +10,32 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "main.js",
     clean: true,
-    publicPath: "./", // Rutas relativas para GitHub Pages
   },
   module: {
     rules: [
       {
         test: /\.js$/,
         exclude: /node_modules/,
-        use: {
-          loader: "babel-loader",
-          options: {
-            presets: ["@babel/preset-env"],
-          },
-        },
+        use: { loader: "babel-loader", options: { presets: ["@babel/preset-env"] } },
       },
       {
-        test: /\.css$/i,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
-      },
-      {
-        test: /\.s[ac]ss$/i,
+        test: /\.scss$/i,
         use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
       },
       {
-        test: /\.(png|jpeg|jpg|gif|svg)$/i,
+        test: /\.(png|webp)$/i,
         type: "asset/resource",
-        generator: {
-          filename: "images/[name][hash][ext]",
-        },
+        generator: { filename: "images/[name].[hash:8][ext]" },
       },
     ],
   },
   plugins: [
-    new HTMLWebpackPlugin({
-      template: "./src/index.html",
-    }),
-    new MiniCssExtractPlugin({
-      filename: "css/[name].css",
-      chunkFilename: "css/[id].css",
-    }),
-    new CopyWebpackPlugin({
-      patterns: [{ from: "src/.nojekyll", to: "" }], // Evita problemas con Jekyll en GitHub Pages
-    }),
+    new HTMLWebpackPlugin({ template: "./src/index.html" }),
+    new MiniCssExtractPlugin({ filename: "css/[name].css" }),
+    new CopyWebpackPlugin({ patterns: [{ from: "src/static" }] }),
   ],
-  resolve: {
-    extensions: [".js", ".jsx", ".json"],
-    alias: {
-      "@": path.resolve(__dirname, "src"),
-    },
-  },
   optimization: {
-    minimize: true,
-    minimizer: [new CssMinimizerPlugin()],
+    minimizer: ["...", new CssMinimizerPlugin()], // "..." conserva el minificador de JS
   },
-  devServer: {
-    static: {
-      directory: path.join(__dirname, "dist"),
-    },
-    compress: true,
-    port: 8081,
-    historyApiFallback: true,
-  },
-  mode: "production", // Cambiado a producción para GitHub Pages
-  devtool: "source-map",
+  devServer: { port: 8081 },
 };

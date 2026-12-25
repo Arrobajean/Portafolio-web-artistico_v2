@@ -1,0 +1,165 @@
+// Móvil y pantallas táctiles: una obra por pantalla, una debajo de otra.
+.showcase {
+  position: relative;
+  isolation: isolate;
+
+  // En el móvil el nombre va en la línea de la cabecera, entre el logo y el menú.
+  h1 {
+    position: absolute;
+    top: 0;
+    right: 4rem;
+    z-index: 1;
+    line-height: 6rem;
+    font-size: clamp(0.9375rem, 4.6vw, 1.125rem);
+    font-weight: 500;
+    letter-spacing: 0;
+
+    // En una tableta ahí está el menú: baja a la altura del nombre de la categoría.
+    @media (min-width: 751px) {
+      top: calc(96svh - 10.25rem);
+      right: var(--gutter);
+      line-height: 1.2;
+      font-size: 2rem;
+    }
+  }
+
+  // Sombra bajo la cabecera, para que se lea sobre cualquier obra.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 8rem;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.65) 50%, transparent);
+    pointer-events: none;
+  }
+
+  li {
+    position: relative;
+    height: 96svh;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    padding: 0 var(--gutter) 6rem;
+
+    // Deja la obra limpia y oscurece solo la franja del texto.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 20rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.85));
+    }
+  }
+
+  picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.panel-name {
+  font-size: clamp(1.5rem, 9vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel-title {
+  font-style: italic;
+  color: var(--soft);
+}
+
+// Con ratón: las cuatro categorías a la vista y la obra cambia al pasar por cada nombre.
+@media (min-width: 751px) and (hover: hover) {
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: max(100svh, 34rem);
+    padding: 0 var(--gutter) 1.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 24rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 60%, rgba(0, 0, 0, 0.9));
+      pointer-events: none;
+    }
+
+    // Firma abajo a la derecha, en la misma línea que la etiqueta de la demo.
+    h1 {
+      position: static;
+      order: 1;
+      align-self: flex-end;
+      line-height: 1.15;
+      margin-top: 1rem;
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+      font-weight: 600;
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    li {
+      position: static;
+      height: auto;
+    }
+
+    a {
+      justify-content: flex-start;
+      padding: 0.75rem 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+
+      &::before {
+        content: none;
+      }
+    }
+
+    picture {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-out;
+    }
+
+    // Sin JavaScript: se ve la categoría señalada y, si no hay ninguna, la primera.
+    li:is(:hover, :focus-within),
+    ul:not(:has(li:is(:hover, :focus-within))) li:first-child {
+      a {
+        border-color: #fff;
+        box-shadow: inset 0 3px var(--red);
+      }
+
+      picture {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  .panel-name {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  }
+
+  .panel-title {
+    font-size: 1rem;
+  }
+}

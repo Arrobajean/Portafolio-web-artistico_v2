@@ -1,0 +1,128 @@
+.gallery {
+  padding: 1rem var(--gutter) 5rem;
+}
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 1rem calc(var(--gutter) * -1) 0;
+  padding: 0 var(--gutter);
+  background: #000;
+
+  ul {
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+    color: var(--soft);
+    transition: color 0.3s;
+
+    &:hover,
+    &[aria-current] {
+      color: #fff;
+    }
+  }
+}
+
+.category {
+  padding-top: 3.5rem;
+
+  header {
+    margin-bottom: 1.75rem;
+  }
+
+  p {
+    max-width: 62ch;
+    margin-top: 0.75rem;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  & + & {
+    padding-top: 6rem;
+  }
+}
+
+// Filas justificadas: cada obra entera, sin recortar, y todas las de una fila con la misma altura.
+.works {
+  --row: 32rem;
+  --gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+
+  li {
+    flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row));
+  }
+
+  // Impide que las obras de la última fila se estiren hasta ocuparla.
+  &::after {
+    content: "";
+    flex: 100000 1 0;
+  }
+}
+
+.work {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1a1a1a;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 750px) {
+  .gallery {
+    padding-top: 0;
+  }
+
+  .filters {
+    ul {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 0.5rem;
+    }
+
+    a {
+      min-height: 3rem;
+      font-size: clamp(0.75rem, 3.4vw, 1rem);
+    }
+  }
+
+  .category {
+    padding-top: 2.25rem;
+
+    p {
+      font-size: 1rem;
+    }
+
+    & + & {
+      padding-top: 4rem;
+    }
+  }
+
+  // Dos obras verticales por fila; las apaisadas y cuadradas, a lo ancho.
+  .works {
+    --row: 53vw;
+    --gap: 0.75rem;
+
+    &::after {
+      content: none;
+    }
+  }
+}

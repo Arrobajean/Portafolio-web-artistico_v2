@@ -1,19 +1,7 @@
-// Imports in main.scss
-
-@use "./reset.scss";
-@use "./home.scss";
-@use "./navbar.scss";
-@use "./gallery.scss";
-@use "./glightbox-custom.scss";
-@use "logo";
-@use "menu-bar";
-@use "navigation";
-@use "menu";
-@use "./about.scss";
-@use "./contact.scss";
-@use "./variables" as vars;
-
-.no-scroll {
-  overflow: hidden;
-}
-
+@use "base";
+@use "header";
+@use "home";
+@use "gallery";
+@use "viewer";
+@use "pages";
+@use "demo";
