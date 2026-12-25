@@ -7,12 +7,17 @@ export default function contact() {
       <div class="split-text">
         <h1 tabindex="-1">Escríbeme</h1>
         <p>
-          Si te interesa una pieza, dime cuál es. Te cuento si está disponible, cuánto mide y cómo te la puedo enviar.
+          Si mi obra te inspira, escríbeme para saber si una pieza está disponible o para lo que quieras preguntar. Me
+          encanta hablar de estas piezas y de lo que hay detrás.
         </p>
-        <p>También respondo sobre exposiciones y encargos.</p>
+        <p>
+          Muchas donan parte de su valor a organizaciones no gubernamentales que trabajan en Venezuela y Palestina. Cada
+          compra apoya la obra y también esas causas.
+        </p>
+        <p>Gracias por tu tiempo y por tu interés.</p>
         <p class="links">
-          <a href="mailto:hola@anandadesousa.example">hola@anandadesousa.example</a>
-          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="mailto:anandadesousa@gmail.com">anandadesousa@gmail.com</a>
+          <a href="https://www.instagram.com/anandadesov" target="_blank" rel="noopener">Instagram</a>
         </p>
       </div>
     </div>

@@ -126,3 +126,21 @@
     }
   }
 }
+
+.poem {
+  max-width: 70rem;
+  margin-top: 4rem;
+  columns: 20rem;
+  column-gap: 3rem;
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    color: var(--red);
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    break-inside: avoid;
+  }
+}

@@ -8,7 +8,7 @@ function workHTML({ file, title, alt, size: [width, height] }) {
       <a class="work" href="${workImage(file)}" data-title="${title}">
         <img
           src="${workImage(file)}"
-          srcset="${workImage(`${file}-640`)} 640w, ${workImage(file)} ${width}w"
+          srcset="${workImage(`${file}-640`)} ${Math.min(640, width)}w, ${workImage(file)} ${width}w"
           sizes="(max-width: 750px) ${wide ? 100 : 50}vw, ${wide ? 65 : 33}vw"
           width="${width}" height="${height}" alt="${alt}" loading="lazy"
         />
@@ -16,13 +16,20 @@ function workHTML({ file, title, alt, size: [width, height] }) {
     </li>`;
 }
 
-const sectionHTML = ({ name, text, works }) => `
+const poemHTML = ({ title, stanzas }) => `
+  <div class="poem" lang="en">
+    <h3>${title}</h3>
+    ${stanzas.map((lines) => `<p>${lines.join("<br>")}</p>`).join("")}
+  </div>`;
+
+const sectionHTML = ({ name, text, poem, works }) => `
   <section class="category">
     <header>
       <h2>${name}</h2>
-      <p>${text}</p>
+      ${text.map((paragraph) => `<p>${paragraph}</p>`).join("")}
     </header>
     <ul class="works">${works.map(workHTML).join("")}</ul>
+    ${poem ? poemHTML(poem) : ""}
   </section>`;
 
 export default function gallery(params) {

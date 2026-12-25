@@ -5,7 +5,10 @@ export const categories = [
     name: "Máscaras",
     cover: "mascaras", // src/assets/cover: <cover>.webp y <cover>-movil.webp
     coverTitle: "Los Diablos",
-    text: "Los Diablos parte de las máscaras de los Diablos Danzantes de Yare, una tradición venezolana. En esta serie los diablos median: hacen las paces con el mal que nos rodea.",
+    text: [
+      "Los Diablos me lleva a mi infancia. La primera vez que vi las máscaras de los Diablos de Yare fue en la escuela técnica Roque Pinto, en Los Teques. Mi abuela me dejaba en los cursos culturales del municipio mientras ella recibía tratamiento en el hospital.",
+      "En mi versión me gusta imaginar que estos Diablos median y hacen las paces con el mal que nos rodea. Me dieron refugio frente a la adversidad y una forma de aprender junto a gente de todo tipo.",
+    ],
     works: [
       { file: "mascaras-01", title: "Los Diablos I", alt: "Máscara roja con cuernos y lágrimas, de frente, entre dos vistas de su interior", size: [1600, 900] },
       { file: "mascaras-02", title: "Los Diablos I", alt: "Máscara roja de cuernos largos apoyada sobre tela negra", size: [1080, 1350] },
@@ -23,7 +26,10 @@ export const categories = [
     name: "Esculturas",
     cover: "esculturas", // src/assets/cover: <cover>.webp y <cover>-movil.webp
     coverTitle: "Diabla de Mar",
-    text: "Ausencias trata del hueco que deja lo que falta. Son jarrones y figuras de cerámica de alta temperatura, hechos a mano.",
+    text: [
+      "Ausencias explora cómo la ausencia y el vacío pueden ser formas de presencia. Son esculturas y jarrones de cerámica de alta temperatura, hechos a mano, sobre cómo lo que nos falta a menudo nos forma más que lo que tenemos.",
+      "Cada pieza muestra cómo las ausencias crean significados nuevos, y nos invita a abrazar los vacíos como una parte esencial de quienes somos.",
+    ],
     works: [
       { file: "esculturas-01", title: "Diabla de Mar", alt: "Ocho vistas de un jarrón blanco con cara y cuernos, en fila sobre negro", size: [1600, 1141] },
       { file: "esculturas-02", title: "Ausencias", alt: "Tres piezas juntas: jarrón arena, figura ocre y jarrón negro", size: [1280, 1600] },
@@ -35,6 +41,7 @@ export const categories = [
       { file: "esculturas-08", title: "Ausencias I", alt: "Detalle del cuello y la repisa del jarrón negro", size: [1067, 1600] },
       { file: "esculturas-09", title: "Ausencias I", alt: "La boca y la repisa del jarrón negro vistas desde arriba", size: [1067, 1600] },
       { file: "esculturas-10", title: "Ausencias I", alt: "El jarrón negro entero, con flores secas, sobre tela negra", size: [1067, 1600] },
+      { file: "esculturas-35", title: "Ausencias I", alt: "El jarrón negro entero, de perfil, con flores secas amarillas", size: [1125, 1500] },
       { file: "esculturas-11", title: "Ausencias II", alt: "Jarrón color arena de tres volúmenes con un hueco redondo", size: [1200, 1600] },
       { file: "esculturas-12", title: "Ausencias II", alt: "El jarrón arena girado, con la boca en óvalo", size: [1200, 1600] },
       { file: "esculturas-13", title: "Ausencias II", alt: "Detalle del hueco redondo que atraviesa el jarrón arena", size: [1200, 1600] },
@@ -50,8 +57,15 @@ export const categories = [
       { file: "esculturas-23", title: "Platos", alt: "Plato con el borde moteado sobre fondo negro", size: [1250, 1562] },
       { file: "esculturas-24", title: "Platos", alt: "Detalle del esmalte moteado en el borde de un plato", size: [1000, 1500] },
       { file: "esculturas-25", title: "Platos", alt: "Detalle del esmalte dorado y azulado de un plato", size: [1000, 1500] },
+      { file: "esculturas-33", title: "Platos", alt: "Tres platos sobre tela mostaza, vistos desde arriba", size: [500, 750] },
+      { file: "esculturas-34", title: "Platos", alt: "Borde de un plato con esmalte dorado y verde", size: [400, 500] },
       { file: "esculturas-26", title: "Jarrón curvo", alt: "Jarrón marrón en forma de tubo doblado, con flores secas", size: [1250, 1562] },
       { file: "esculturas-27", title: "Jarrón curvo", alt: "Detalle del esmalte marrón en la boca del jarrón curvo", size: [1000, 1500] },
+      { file: "esculturas-28", title: "Jarrón curvo", alt: "El jarrón curvo en forma de ene, con flores secas", size: [400, 500] },
+      { file: "esculturas-29", title: "Jarrón curvo", alt: "El jarrón curvo sin flores, visto de frente", size: [400, 500] },
+      { file: "esculturas-30", title: "Jarrón curvo", alt: "El jarrón curvo de lado, con flores secas en un extremo", size: [437, 350] },
+      { file: "esculturas-31", title: "Jarrón curvo", alt: "La boca del jarrón curvo con flores secas, de cerca", size: [500, 750] },
+      { file: "esculturas-32", title: "Jarrón curvo", alt: "El jarrón curvo girado, con flores secas", size: [400, 500] },
     ],
   },
   {
@@ -59,7 +73,7 @@ export const categories = [
     name: "Collages",
     cover: "collages", // src/assets/cover: <cover>.webp y <cover>-movil.webp
     coverTitle: "Cosmos fragmentado",
-    text: "Fotografía, textura y dibujo recortados en una misma imagen.",
+    text: ["Fotografía, textura y dibujo recortados en una misma imagen."],
     works: [
       { file: "collages-01", title: "Cosmos fragmentado", alt: "Collage de cielo, roca, anillos de un planeta y estrellas", size: [1600, 1600] },
       { file: "collages-02", title: "Sin título", alt: "Mujer de ocho brazos sobre una concha, delante de un cartón rasgado y un fondo rojo", size: [1600, 1600] },
@@ -83,7 +97,18 @@ export const categories = [
     name: "Performance",
     cover: "performance", // src/assets/cover: <cover>.webp y <cover>-movil.webp
     coverTitle: "El cuerpo en rojo",
-    text: "Una tela, un foco y un cuerpo en movimiento. El rojo es la piel, el camino y el pasado.",
+    text: ["Una tela, un foco y un cuerpo en movimiento. El rojo es la piel, el camino y el pasado."],
+    // Poema original de la artista, en inglés: no se traduce.
+    poem: {
+      title: "Red",
+      stanzas: [
+        ["Red is the colour of my skin.", "Red is the color of the path.", "From blood and ashes I was born.", "In this unsettling force, crimson sky land."],
+        ["Red is the color of my dreams.", "Red is the color of my past.", "Wounds become vermillion.", "and the sorrow, dyed my big brown eyes."],
+        ["Red is the color of my faith", "Red is the color of my hate", "Ruby dreams, of new places venture", "Finding new rules, in no one’s affection"],
+        ["Red is the color of regrets", "Red is the color of the pride", "Flaming pact between two worlds", "Inside this neglected human life"],
+        ["I might forget sometimes the path", "I might regret sometimes the red", "But I always will come back to you", "To see it all", "To feel It all", "Reborn again", "In red"],
+      ],
+    },
     works: [
       { file: "performance-01", title: "El cuerpo en rojo", alt: "Cuerpo inclinado que lanza una tela roja hacia la derecha", size: [1600, 1132] },
       { file: "performance-02", title: "El cuerpo en rojo", alt: "Figura de pie cubierta por una tela roja hasta el suelo", size: [1159, 1448] },
@@ -91,7 +116,9 @@ export const categories = [
       { file: "performance-04", title: "El cuerpo en rojo", alt: "Figura cubierta de rojo, vista desde más lejos", size: [1159, 1449] },
       { file: "performance-05", title: "El cuerpo en rojo", alt: "Figura que gira y levanta la tela roja", size: [1125, 1406] },
       { file: "performance-06", title: "El cuerpo en rojo", alt: "La tela roja abierta por el movimiento", size: [1091, 1364] },
+      { file: "performance-10", title: "El cuerpo en rojo", alt: "Cuerpo tendido en el suelo con la cabeza envuelta en la tela roja", size: [1600, 1139] },
       { file: "performance-07", title: "El cuerpo en rojo", alt: "Figura sobre una pierna, envuelta en la tela", size: [1125, 1406] },
+      { file: "performance-11", title: "El cuerpo en rojo", alt: "Cuerpo que se levanta del suelo con la cabeza envuelta en la tela roja", size: [1600, 1123] },
       { file: "performance-08", title: "El cuerpo en rojo", alt: "Detalle de la tela roja en movimiento", size: [1011, 1264] },
       { file: "performance-09", title: "El cuerpo en rojo", alt: "Montaje con siete instantes de la performance recortados", size: [1600, 1148] },
     ],

@@ -1,9 +1,9 @@
 import { DEMO_CASE_URL } from "../utils/demoNotice";
 
 const points = [
-  ["Quién la ha hecho", "404studios, como ejemplo del portfolio que puede tener un artista."],
-  ["Qué es de muestra", "Los textos y los datos de contacto. Aquí no se vende ninguna obra."],
-  ["De quién son las imágenes", "De sus autores. No las descargues ni las reutilices."],
+  ["Quién la ha hecho", "404studios, con la obra de Ananda de Sousa, como ejemplo del portfolio que puede tener un artista."],
+  ["Si te interesa una pieza", "Escríbele a ella desde Contacto. 404studios no vende las obras."],
+  ["De quién son la obra y las fotos", "La obra es de Ananda de Sousa y las fotos, de sus autores. No las reutilices sin permiso."],
   ["Qué pasa con tus datos", "Nada: la web no tiene formularios, no guarda lo que haces y no usa cookies."],
 ];
 
